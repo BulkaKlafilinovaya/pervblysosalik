@@ -37,6 +37,8 @@ export class Boot extends Phaser.Scene {
         this.generateRockTexture();
         this.generateFlowerTextures();
         this.generatePlayerTexture();
+        this.generateEnemyTexture();
+        this.generateFarmTextures();
     }
 
     generateGrassTiles() {
@@ -146,5 +148,69 @@ export class Boot extends Phaser.Scene {
             g.generateTexture(`player_${dir}`, TILE, TILE);
             g.destroy();
         });
+    }
+
+    generateEnemyTexture() {
+        const g = this.make.graphics({ add: false });
+
+        // body
+        g.fillStyle(0xc0392b);
+        g.fillRect(4, 6, 8, 8);
+
+        // head
+        g.fillStyle(0xe6b0aa);
+        g.fillRect(5, 1, 6, 6);
+
+        // eyes
+        g.fillStyle(0x222222);
+        g.fillRect(6, 3, 2, 2);
+        g.fillRect(9, 3, 2, 2);
+
+        // feet
+        g.fillStyle(0x4a235a);
+        g.fillRect(4, 13, 3, 2);
+        g.fillRect(9, 13, 3, 2);
+
+        g.generateTexture('enemy', TILE, TILE);
+        g.destroy();
+    }
+
+    generateFarmTextures() {
+        // base soil
+        const soil = this.make.graphics({ add: false });
+        soil.fillStyle(0x8e5b3a);
+        soil.fillRect(0, 0, TILE, TILE);
+        soil.fillStyle(0x7b4a2d);
+        for (let i = 0; i < 6; i++) {
+            const px = Phaser.Math.Between(0, TILE - 3);
+            const py = Phaser.Math.Between(0, TILE - 3);
+            soil.fillRect(px, py, 3, 2);
+        }
+        soil.generateTexture('farm_soil', TILE, TILE);
+        soil.destroy();
+
+        // tilled soil with rows
+        const tilled = this.make.graphics({ add: false });
+        tilled.fillStyle(0x8e5b3a);
+        tilled.fillRect(0, 0, TILE, TILE);
+        tilled.fillStyle(0x5d3b24);
+        for (let y = 2; y < TILE; y += 4) {
+            tilled.fillRect(0, y, TILE, 2);
+        }
+        tilled.generateTexture('farm_tilled', TILE, TILE);
+        tilled.destroy();
+
+        // simple crop on a soil base
+        const crop = this.make.graphics({ add: false });
+        crop.fillStyle(0x8e5b3a);
+        crop.fillRect(0, 0, TILE, TILE);
+        crop.fillStyle(0x2e7d32);
+        crop.fillRect(5, 4, 6, 7);
+        crop.fillStyle(0x66bb6a);
+        crop.fillRect(6, 3, 4, 3);
+        crop.fillStyle(0xffeb3b);
+        crop.fillRect(7, 6, 2, 2);
+        crop.generateTexture('farm_crop', TILE, TILE);
+        crop.destroy();
     }
 }
